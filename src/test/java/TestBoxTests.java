@@ -1,10 +1,10 @@
 import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
+import static testdata.TestData.*;
 
 public class TestBoxTests {
 
@@ -17,20 +17,6 @@ public class TestBoxTests {
         Configuration.pageLoadStrategy = "eager";
         //Configuration.holdBrowserOpen = true;
         Configuration.timeout = 5000;
-    }
-
-    String userName;
-    String userEmail;
-    String currentAddress;
-    String permanentAddress;
-
-
-    @BeforeEach
-    public void setup(){
-        userName = "Sergey";
-        userEmail = "Sergey@sergey.ru";
-        currentAddress = "Adress 1";
-        permanentAddress = "Adress 2";
     }
 
     @Test
