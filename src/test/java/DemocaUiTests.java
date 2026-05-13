@@ -19,6 +19,10 @@ public class DemocaUiTests {
         Configuration.timeout = 5000;
     }
 
+
+
+
+
     @Test
     void fillingFormFieldsCSS() {
         open("/automation-practice-form");

@@ -1,11 +1,14 @@
 import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 public class TestBoxTests {
+
+
 
     @BeforeAll
     static void beforeAll(){
@@ -16,22 +19,38 @@ public class TestBoxTests {
         Configuration.timeout = 5000;
     }
 
+    String userName;
+    String userEmail;
+    String currentAddress;
+    String permanentAddress;
+
+
+    @BeforeEach
+    public void setup(){
+        userName = "Sergey";
+        userEmail = "Sergey@sergey.ru";
+        currentAddress = "Adress 1";
+        permanentAddress = "Adress 2";
+    }
+
     @Test
     void fillFormTest() {
         open("/text-box");
-        $("#userName").setValue("Sergey");
-        $("[id=userEmail]").setValue("Sergey@sergey.ru");
-        $("[id=currentAddress]").setValue("Adress 1");
-        $("[id=permanentAddress]").setValue("Adress 2");
+        $("#userName").setValue(userName);
+        $("[id=userEmail]").setValue(userEmail);
+        $("[id=currentAddress]").setValue(currentAddress);
+        $("[id=permanentAddress]").setValue(permanentAddress);
         $("[id=submit]").click();
         $("#output #name").shouldHave(text("Sergey"));
-        $("[id=output]").$("[id=email]").shouldHave(text("Sergey@sergey.ru"));
-        $("[id=output]").$("[id=currentAddress]").shouldHave(text("Adress 1"));
-        $("[id=output]").$("[id=permanentAddress]").shouldHave(text("Adress 2"));
+        $("[id=output]").$("[id=email]").shouldHave(text(userEmail));
+        $("[id=output]").$("[id=currentAddress]").shouldHave(text(currentAddress));
+        $("[id=output]").$("[id=permanentAddress]").shouldHave(text(permanentAddress));
 
         sleep(5000);
     }
 
+
+    // Негативные тесты
     @Test
     void invalidEmailTest() {
         open("/text-box");
@@ -62,7 +81,7 @@ public class TestBoxTests {
     @Test
     void incompleteEmailTest() {
         open("/text-box");
-        $("#userName").setValue("Sergey");
+        $("#userName").setValue(userName);
         $("#userEmail").setValue("sergey@missingdomain"); // Без .ru/.com и т.д.
         $("#submit").click();
 
