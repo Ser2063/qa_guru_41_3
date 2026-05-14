@@ -15,7 +15,7 @@ public class TestBoxTests {
         Configuration.browserSize = "1920x1080";
         Configuration.baseUrl = "https://demoqa.com";
         Configuration.pageLoadStrategy = "eager";
-        //Configuration.holdBrowserOpen = true;
+        Configuration.holdBrowserOpen = true;
         Configuration.timeout = 5000;
     }
 
@@ -32,7 +32,6 @@ public class TestBoxTests {
         $("[id=output]").$("[id=currentAddress]").shouldHave(text(currentAddress));
         $("[id=output]").$("[id=permanentAddress]").shouldHave(text(permanentAddress));
 
-        sleep(5000);
     }
 
 
@@ -47,8 +46,6 @@ public class TestBoxTests {
         $("#userEmail").shouldHave(cssClass("field-error"));
         // Проверяем, что блок с результатом не отобразился
         $("#output").shouldNot(be(visible));
-
-        sleep(5000);
     }
 
     @Test
@@ -60,8 +57,6 @@ public class TestBoxTests {
         $("#output").shouldNot(be(visible));
         // Дополнительно: проверяем, что значения не заполнились (если id=name все же есть в DOM)
         $("#output #name").shouldNot(exist);
-
-        sleep(5000);
     }
 
     @Test
@@ -75,8 +70,6 @@ public class TestBoxTests {
         $("#userEmail").shouldHave(cssClass("field-error"));
         // Проверяем, что имя "Sergey" не появилось в итоговом блоке, так как форма не отправилась
         $("#output").shouldNot(be(visible));
-
-        sleep(5000);
     }
 
 }

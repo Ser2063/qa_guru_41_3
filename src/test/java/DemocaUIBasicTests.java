@@ -14,7 +14,6 @@ public class DemocaUIBasicTests {
         Configuration.browserSize = "1920x1080";
         Configuration.baseUrl = "https://demoqa.com";
         Configuration.pageLoadStrategy = "eager";
-        //Configuration.holdBrowserOpen = true;
         Configuration.timeout = 5000;
     }
 
@@ -23,7 +22,6 @@ public class DemocaUIBasicTests {
         open("/automation-practice-form");
         $("#firstName").setValue("Serg");
         $("#lastName").setValue("Rzh");
-        //$("#userEmail").setValue("jc@mail.ru");
         $$("#genterWrapper label").filterBy(text("Male")).first().click();
         $("#userNumber").setValue("12345678901");
 
@@ -31,7 +29,6 @@ public class DemocaUIBasicTests {
         $("#dateOfBirthInput").click();
         $("select.react-datepicker__month-select").selectOption("January");
         $("select.react-datepicker__year-select").selectOption("1984");
-        //$("div.react-datepicker__day:not(.react-datepicker__day--outside-month)").click();
         $("div.react-datepicker__day--012").click();
 
 
@@ -54,8 +51,6 @@ public class DemocaUIBasicTests {
 
         // Закрытие модального окна
         $("#closeLargeModal").click();
-
-        sleep(10000);
     }
 
 
@@ -79,7 +74,6 @@ public class DemocaUIBasicTests {
         $(byText("Male")).click();
         $("#userNumber").setValue("123456789"); // 9 цифр
         $("#submit").click();
-
         $(".modal-content").shouldNot(be(visible));
         // Проверка, что поле помечено ошибкой
         $("#userNumber").shouldHave(cssClass("form-control")); // В реальности проверяется :invalid
@@ -94,7 +88,6 @@ public class DemocaUIBasicTests {
         $(byText("Male")).click();
         $("#userNumber").setValue("abcdefghij"); // Буквы вместо цифр
         $("#submit").click();
-
         $(".modal-content").shouldNot(be(visible));
     }
 
@@ -106,7 +99,6 @@ public class DemocaUIBasicTests {
         $("#userNumber").setValue("1234567890");
         // Пропускаем клик по Gender
         $("#submit").click();
-
         $(".modal-content").shouldNot(be(visible));
     }
 }
